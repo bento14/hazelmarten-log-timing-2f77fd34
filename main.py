@@ -1,1 +1,4 @@
-import os,re;g=os.getenv;f=os.listdir(d:=g('MAKEFUN_INPUT_DIR','/input'))[0];open(g('MAKEFUN_OUTPUT_DIR','/output')+'/'+f[:-2]+'out','w').write(str(sum(map(int,re.findall(r'took=(\d{1,30})ms',open(d+'/'+f).read())))))
+import re,os
+E=os.getenv
+n=os.listdir(p:=E('MAKEFUN_INPUT_DIR','/input'))[0]
+open(E('MAKEFUN_OUTPUT_DIR','/output')+'/'+n[:-2]+'out','w').write(str(sum(map(int,re.findall(r'took=(\d{1,30})ms',open(p+'/'+n).read())))))
